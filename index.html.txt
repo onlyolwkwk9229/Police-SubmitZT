@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Zero Town Police Submit| FiveM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4b5320; /* أخضر عسكري */
+            --accent-color: #d4af37;  /* ذهبي رتب */
+            --bg-overlay: rgba(0, 0, 0, 0.7);
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background: url('https://images.unsplash.com/photo-1579935110378-8126281bd75a?q=80&w=2070') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+        }
+
+        .container {
+            background: rgba(20, 20, 20, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid var(--accent-color);
+            width: 90%; max-width: 600px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .header img { width: 100px; margin-bottom: 10px; }
+        h1 { color: var(--accent-color); margin-bottom: 5px; font-size: 24px; }
+        p.subtitle { margin-bottom: 30px; font-size: 14px; color: #ccc; }
+
+        .input-group { text-align: right; margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: var(--accent-color); }
+        
+        input, select, textarea {
+            width: 100%; padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #444; border-radius: 5px;
+            color: white; font-family: 'Cairo'; font-size: 16px;
+            box-sizing: border-box; transition: 0.3s;
+        }
+
+        input:focus, textarea:focus { border-color: var(--accent-color); outline: none; background: rgba(255, 255, 255, 0.2); }
+
+        .btn-submit {
+            background: var(--accent-color);
+            color: black; border: none; padding: 15px 30px;
+            font-size: 18px; font-weight: bold; border-radius: 5px;
+            cursor: pointer; width: 100%; transition: 0.3s;
+            margin-top: 20px; text-transform: uppercase;
+        }
+
+        .btn-submit:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4); }
+
+        .footer-text { margin-top: 20px; font-size: 12px; color: #888; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <img src="https://i.imgur.com/your-logo.png" alt="Logo" onerror="this.style.display='none'">
+        <h1>  -  Zero Town Police Acadamy</h1>
+        <p class="subtitle">خدمة، شرف، تضحية</p>
+    </div>
+
+    <form id="militaryForm">
+        <div class="input-group">
+            <label>الاسم الثلاثي (IC):</label>
+            <input type="text" id="name" placeholder="أدخل اسمك داخل اللعبة" required>
+        </div>
+
+        <div class="input-group">
+            <label>رقم الهوية (ID):</label>
+            <input type="number" id="id" placeholder="مثال: 1005" required>
+        </div>
+
+        <div class="input-group">
+            <label>التخصص المطلوب:</label>
+            <select id="specialty">
+                <option value="المشاة">قوات المشاة</option>
+                <option value="القوات الخاصة">القوات الخاصة</option>
+                <option value="الشرطة العسكرية">الشرطة العسكرية</option>
+                <option value="الاستخبارات">الاستخبارات</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>لماذا ترغب في الانضمام إلينا؟</label>
+            <textarea id="reason" rows="4" placeholder="اكتب نبذة عن طموحاتك..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">إرسال طلب الانضمام</button>
+    </form>
+
+    <p class="footer-text">جميع الحقوق محفوظة لسيرفر [اسم سيرفرك] &copy; 2024</p>
+</div>
+
+<script>
+    // ضع رابط الويب هوك الخاص بك هنا
+    const WEBHOOK_URL = "https://canary.discord.com/api/webhooks/1469450612469928149/tlI7hHCZpy3BZyKXMlsBxGcYsKwAk-etswXy6IpnwoiaEmoWBNWKueGSexzuZAcbcxr2";
+
+    document.getElementById('militaryForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const payload = {
+            embeds: [{
+                title: "Police Submit Form ",
+                color: 13936183, // لون ذهبي
+                fields: [
+                    { name: "اسمك وعمرك" value: document.getElementById('name').value, inline: true },
+                    { name: "خبراتك العسكرية", value: document.getElementById('id').value, inline: true },
+                    { name: "سبب تقديمك ", value: document.getElementById('specialty').value, inline: true },
+                    { name: "هل سبق وكنت عسكري سابقأ", value: document.getElementById('reason').value }
+                ],
+                timestamp: new Date()
+            }]
+        };
+
+        fetch(WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        }).then(() => {
+            alert('تم استلام طلبك، سيتم مراجعته من قبل القيادة العليا.');
+            document.getElementById('Police Acadamy Department').reset();
+        }).catch(() => alert('فشل الإرسال، تأكد من إعدادات الويب هوك.'));
+    });
+</script>
+
+</body>
+</html>
